@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Trang chủ cá nhân của Trung Nguyễn - Nơi chia sẻ các dự án, công cụ tiện ích và sản phẩm công nghệ nổi bật như VietQuiz, Markdown to EPUB và nhiều hơn thế nữa.">
+    <meta name="keywords" content="Trung Nguyễn, trungnguyenthien, github.io, VietQuiz, iOS developer, web tools, portfolio, lập trình viên">
+    <meta name="author" content="Trung Nguyễn">
+    <meta property="og:title" content="Trung Nguyễn | Personal Hub & Portfolio">
+    <meta property="og:description" content="Nơi chia sẻ các dự án, công cụ tiện ích và sản phẩm công nghệ nổi bật.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://trungnguyenthien.github.io">
+    
+    <title>Trung Nguyễn | Personal Hub</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Modern CSS Reset & Design System Variables */
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(13, 20, 38, 0.45);
+            --card-border: rgba(255, 255, 255, 0.07);
+            --text-primary: #f3f4f6;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --primary-accent: #8b5cf6; /* Glowing Violet */
+            --secondary-accent: #0ea5e9; /* Electric Blue */
+            --success-accent: #10b981; /* Emerald */
+            --radial-gradient: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(14, 165, 233, 0.05) 50%, transparent 100%);
+            --transition-speed: 0.3s;
+            --font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-family);
+            min-height: 100vh;
+            overflow-x: hidden;
+            line-height: 1.6;
+            position: relative;
+        }
+
+        /* Ambient Glowing Background Blobs */
+        .ambient-glow {
+            position: fixed;
+            width: 600px;
+            height: 600px;
+            background: var(--radial-gradient);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            z-index: -1;
+            filter: blur(80px);
+            pointer-events: none;
+            opacity: 0.8;
+            animation: pulse-glow 8s infinite alternate;
+        }
+
+        .ambient-glow-2 {
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.12) 0%, rgba(139, 92, 246, 0.04) 60%, transparent 100%);
+            border-radius: 50%;
+            bottom: -100px;
+            left: -100px;
+            z-index: -1;
+            filter: blur(80px);
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        /* Mouse Follower Blob */
+        .interactive-blob {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.08) 0%, rgba(14, 165, 233, 0.03) 70%, transparent 100%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+            z-index: -1;
+            transition: width 0.2s, height 0.2s;
+            filter: blur(40px);
+            opacity: 0;
+            will-change: transform, left, top;
+        }
+
+        /* Typography & Utilities */
+        h1, h2, h3, h4 {
+            font-weight: 700;
+            letter-spacing: -0.025em;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #a78bfa 0%, #38bdf8 50%, #4ade80 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Header Navigation */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid var(--card-border);
+            background-color: rgba(6, 9, 19, 0.7);
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            font-weight: 800;
+            text-decoration: none;
+            color: var(--text-primary);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background-color: var(--secondary-accent);
+            border-radius: 50%;
+            display: inline-block;
+            box-shadow: 0 0 10px var(--secondary-accent);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color var(--transition-speed);
+            position: relative;
+            padding: 0.25rem 0;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-primary);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-accent), var(--secondary-accent));
+            transition: width var(--transition-speed);
+            border-radius: 2px;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 7rem 0 5rem 0;
+            position: relative;
+        }
+
+        .hero-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .hero-badge {
+            background: rgba(139, 92, 246, 0.1);
+            border: 1px solid rgba(139, 92, 246, 0.2);
+            color: #c084fc;
+            padding: 0.35rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            align-self: flex-start;
+            letter-spacing: 0.05em;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .hero-badge-dot {
+            width: 6px;
+            height: 6px;
+            background-color: var(--primary-accent);
+            border-radius: 50%;
+            animation: pulse-dot 1.5s infinite;
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            line-height: 1.15;
+            font-weight: 800;
+        }
+
+        .hero-description {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+        }
+
+        .hero-cta {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.8rem 1.6rem;
+            border-radius: 12px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            font-size: 0.95rem;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-accent), var(--secondary-accent));
+            color: white;
+            box-shadow: 0 4px 20px rgba(139, 92, 246, 0.3);
+            border: none;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(139, 92, 246, 0.45);
+        }
+
+        .btn-secondary {
+            background-color: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-secondary:hover {
+            background-color: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* Visual Avatar/Code card */
+        .hero-visual {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .glass-card-hero {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 2rem;
+            width: 100%;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+            position: relative;
+            overflow: hidden;
+            animation: card-float 6s ease-in-out infinite;
+        }
+
+        .glass-card-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.15), transparent);
+        }
+
+        .card-dots {
+            display: flex;
+            gap: 0.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .card-dot.red { background-color: #ef4444; }
+        .card-dot.yellow { background-color: #eab308; }
+        .card-dot.green { background-color: #22c55e; }
+
+        .code-display {
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .code-line {
+            margin-bottom: 0.5rem;
+        }
+
+        .code-comment { color: var(--text-muted); }
+        .code-keyword { color: #f472b6; }
+        .code-string { color: #34d399; }
+        .code-variable { color: #38bdf8; }
+        .code-number { color: #fbbf24; }
+
+        /* Sections General styling */
+        section {
+            padding: 6rem 0;
+        }
+
+        .section-header {
+            margin-bottom: 3.5rem;
+            text-align: center;
+        }
+
+        .section-tag {
+            font-size: 0.85rem;
+            color: var(--secondary-accent);
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.25rem;
+            font-weight: 800;
+        }
+
+        /* Projects Section styling */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all var(--transition-speed) cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+        }
+
+        .project-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(139, 92, 246, 0.05) 0%, rgba(14, 165, 233, 0.05) 100%);
+            opacity: 0;
+            transition: opacity var(--transition-speed);
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(139, 92, 246, 0.25);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3), 0 0 1px 1px rgba(139, 92, 246, 0.1) inset;
+        }
+
+        .project-card:hover::after {
+            opacity: 1;
+        }
+
+        .project-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 1.25rem;
+            z-index: 1;
+        }
+
+        .project-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--secondary-accent);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all var(--transition-speed);
+        }
+
+        .project-card:hover .project-icon {
+            background: rgba(139, 92, 246, 0.15);
+            color: #c084fc;
+            border-color: rgba(139, 92, 246, 0.2);
+        }
+
+        .project-external-link {
+            color: var(--text-muted);
+            transition: color var(--transition-speed);
+            padding: 0.25rem;
+        }
+
+        .project-external-link:hover {
+            color: var(--text-primary);
+        }
+
+        .project-info {
+            z-index: 1;
+            margin-bottom: 1.5rem;
+            flex-grow: 1;
+        }
+
+        .project-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            color: var(--text-primary);
+        }
+
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            z-index: 1;
+            margin-top: auto;
+        }
+
+        .project-tag {
+            font-size: 0.75rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* Tech Stack Section styling */
+        .skills-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1.25rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .skill-badge {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            padding: 0.6rem 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            transition: all var(--transition-speed);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .skill-badge:hover {
+            border-color: rgba(14, 165, 233, 0.3);
+            background: rgba(14, 165, 233, 0.08);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .skill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        /* Footer styling */
+        footer {
+            background-color: rgba(4, 6, 12, 0.9);
+            border-top: 1px solid var(--card-border);
+            padding: 4rem 0 2rem 0;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .footer-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .social-link {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all var(--transition-speed);
+            text-decoration: none;
+        }
+
+        .social-link:hover {
+            color: var(--text-primary);
+            background-color: rgba(255, 255, 255, 0.07);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-3px);
+        }
+
+        .social-link.github:hover {
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        .social-link.vercel:hover {
+            box-shadow: 0 0 15px rgba(14, 165, 233, 0.3);
+        }
+
+        .social-link.email:hover {
+            box-shadow: 0 0 15px rgba(139, 92, 246, 0.3);
+        }
+
+        .footer-copyright {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        /* Keyframe Animations */
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(1) translate(0, 0);
+            }
+            100% {
+                transform: scale(1.15) translate(-30px, 30px);
+            }
+        }
+
+        @keyframes pulse-dot {
+            0% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.2);
+                opacity: 1;
+                box-shadow: 0 0 12px var(--primary-accent);
+            }
+            100% {
+                transform: scale(0.9);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes card-float {
+            0% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+            100% {
+                transform: translateY(0);
+            }
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 968px) {
+            .hero-wrapper {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                text-align: center;
+            }
+
+            .hero-badge {
+                align-self: center;
+            }
+
+            .hero-cta {
+                justify-content: center;
+            }
+
+            .hero-visual {
+                max-width: 500px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            
+            .hero-title {
+                font-size: 2.75rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .container {
+                padding: 0 1.25rem;
+            }
+
+            .nav-links {
+                display: none; /* Can be enhanced later to a hamburger, keeping simple & elegant */
+            }
+
+            .hero {
+                padding: 4rem 0 3rem 0;
+            }
+
+            .hero-title {
+                font-size: 2.25rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            section {
+                padding: 4rem 0;
+            }
+
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Ambient background glows -->
+    <div class="ambient-glow"></div>
+    <div class="ambient-glow-2"></div>
+    <div class="interactive-blob" id="mouseBlob"></div>
+
+    <!-- Header Navigation -->
+    <header>
+        <div class="container nav-container">
+            <a href="#" class="logo" id="logoLink">
+                <span>trungnguyenthien</span><span class="logo-dot"></span>
+            </a>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="#about" id="navAbout">Giới Thiệu</a></li>
+                    <li><a href="#projects" id="navProjects">Dự Án</a></li>
+                    <li><a href="#skills" id="navSkills">Công Nghệ</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="about">
+        <div class="container hero-wrapper">
+            <div class="hero-content">
+                <div class="hero-badge">
+                    <span class="hero-badge-dot"></span>
+                    <span>Sẵn sàng cho các ý tưởng mới</span>
+                </div>
+                <h1 class="hero-title">Xin chào, tôi là <span class="gradient-text">Trung Nguyễn</span></h1>
+                <p class="hero-description">
+                    Tôi là một kỹ sư phần mềm đam mê xây dựng các sản phẩm công nghệ chất lượng cao, các ứng dụng di động hữu ích và công cụ tiện ích cho cộng đồng lập trình viên.
+                </p>
+                <div class="hero-cta">
+                    <a href="#projects" class="btn btn-primary" id="ctaProjectsBtn">
+                        Xem Các Dự Án
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+                    </a>
+                    <a href="https://github.com/trungnguyenthien" target="_blank" class="btn btn-secondary" id="ctaGithubBtn">
+                        GitHub Profile
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-visual">
+                <div class="glass-card-hero">
+                    <div class="card-dots">
+                        <div class="card-dot red"></div>
+                        <div class="card-dot yellow"></div>
+                        <div class="card-dot green"></div>
+                    </div>
+                    <div class="code-display">
+                        <div class="code-line"><span class="code-comment">// Khởi tạo thông tin cá nhân</span></div>
+                        <div class="code-line"><span class="code-keyword">const</span> <span class="code-variable">developer</span> = {</div>
+                        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;name: <span class="code-string">"Trung Nguyễn"</span>,</div>
+                        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;role: <span class="code-string">"Software Engineer"</span>,</div>
+                        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;skills: [<span class="code-string">"iOS"</span>, <span class="code-string">"Web"</span>, <span class="code-string">"Cross-platform"</span>],</div>
+                        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;motto: <span class="code-string">"Đơn giản hóa những điều phức tạp"</span>,</div>
+                        <div class="code-line">&nbsp;&nbsp;&nbsp;&nbsp;location: <span class="code-string">"Việt Nam"</span></div>
+                        <div class="code-line">};</div>
+                        <div class="code-line"></div>
+                        <div class="code-line"><span class="code-comment">// Luôn sẵn sàng tạo ra các sản phẩm thú vị</span></div>
+                        <div class="code-line"><span class="code-variable">developer</span>.<span class="code-keyword">buildAmazingThings</span>();</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Sản phẩm</span>
+                <h2 class="section-title">Các Dự Án Nổi Bật</h2>
+            </div>
+            
+            <div class="projects-grid">
+                <!-- Project 1: VietQuiz -->
+                <div class="project-card" id="projectVietQuiz">
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line><circle cx="12" cy="12" r="10"></circle></svg>
+                        </div>
+                        <a href="https://vietquiz.vercel.app/" target="_blank" class="project-external-link" title="Đến trang web VietQuiz" id="linkVietquiz">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-name">VietQuiz</h3>
+                        <p class="project-desc">Nền tảng ôn thi trắc nghiệm trực tuyến cùng ứng dụng di động iOS giúp người dùng ôn tập và kiểm tra kiến thức đa dạng các chủ đề một cách trực quan, tối ưu hóa quá trình học tập.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">iOS</span>
+                        <span class="project-tag">Next.js</span>
+                        <span class="project-tag">TailwindCSS</span>
+                        <span class="project-tag">API</span>
+                    </div>
+                </div>
+
+                <!-- Project 2: Markdown to EPUB -->
+                <div class="project-card" id="projectMarkdownEPUB">
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </div>
+                        <a href="https://github.com/trungnguyenthien/tool" target="_blank" class="project-external-link" title="Xem repository mã nguồn" id="linkToolRepo">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-name">Markdown to EPUB</h3>
+                        <p class="project-desc">Bộ công cụ chuyển đổi nhanh các tệp Markdown sang định dạng sách điện tử EPUB trực tiếp trên trình duyệt, hỗ trợ tải ảnh từ xa và bảo toàn định dạng tiếng Việt cực tốt.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">HTML5</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">EPUB.js</span>
+                        <span class="project-tag">Web Tool</span>
+                    </div>
+                </div>
+
+                <!-- Project 3: Auto Copy Markdown -->
+                <div class="project-card" id="projectAutoCopyMD">
+                    <div class="project-header">
+                        <div class="project-icon">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+                        </div>
+                        <a href="https://github.com/trungnguyenthien" target="_blank" class="project-external-link" title="Xem GitHub" id="linkSocialProfile">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
+                        </a>
+                    </div>
+                    <div class="project-info">
+                        <h3 class="project-name">Auto Copy MD Extension</h3>
+                        <p class="project-desc">Tiện ích mở rộng Chrome thông minh hỗ trợ tự động phát hiện, định dạng lại và copy nhanh nội dung Markdown từ trang web hiện tại chỉ với một cú click chuột.</p>
+                    </div>
+                    <div class="project-tags">
+                        <span class="project-tag">Chrome Extension</span>
+                        <span class="project-tag">JavaScript</span>
+                        <span class="project-tag">Manifest V3</span>
+                        <span class="project-tag">Productivity</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Năng lực</span>
+                <h2 class="section-title">Kỹ Năng & Công Nghệ</h2>
+            </div>
+            
+            <div class="skills-container">
+                <div class="skill-badge" id="skillSwift"><span class="skill-dot" style="background-color: #f05138;"></span>Swift / iOS</div>
+                <div class="skill-badge" id="skillFlutter"><span class="skill-dot" style="background-color: #02569B;"></span>Flutter</div>
+                <div class="skill-badge" id="skillJS"><span class="skill-dot" style="background-color: #f7df1e;"></span>JavaScript / TypeScript</div>
+                <div class="skill-badge" id="skillNext"><span class="skill-dot" style="background-color: #ffffff;"></span>Next.js / React</div>
+                <div class="skill-badge" id="skillTailwind"><span class="skill-dot" style="background-color: #38bdf8;"></span>TailwindCSS</div>
+                <div class="skill-badge" id="skillHTML"><span class="skill-dot" style="background-color: #e34c26;"></span>HTML5 / CSS3</div>
+                <div class="skill-badge" id="skillNode"><span class="skill-dot" style="background-color: #339933;"></span>Node.js / Express</div>
+                <div class="skill-badge" id="skillGit"><span class="skill-dot" style="background-color: #f05032;"></span>Git & GitHub</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container footer-wrapper">
+            <div class="footer-socials">
+                <a href="https://github.com/trungnguyenthien" target="_blank" class="social-link github" title="GitHub Profile" id="footerGithub">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+                </a>
+                <a href="https://vercel.com/trung-nguyens-projects-56e42136" target="_blank" class="social-link vercel" title="Vercel Profile" id="footerVercel">
+                    <svg width="20" height="20" viewBox="0 0 512 512" fill="currentColor"><path d="M256,48,496,464H16Z"/></svg>
+                </a>
+                <a href="mailto:trungnguyenthien@gmail.com" class="social-link email" title="Gửi Email" id="footerEmail">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+                </a>
+            </div>
+            
+            <p class="footer-copyright">
+                &copy; 2026 Trung Nguyễn. Tất cả các quyền được bảo lưu. Được thiết kế với đam mê và sự tỉ mỉ.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Interactive Mouse Glow Script -->
+    <script>
+        const blob = document.getElementById("mouseBlob");
+        let active = false;
+
+        document.addEventListener("mousemove", (e) => {
+            if (!active) {
+                blob.style.opacity = "1";
+                active = true;
+            }
+            
+            // Offset coordinates to center blob under mouse cursor
+            const x = e.clientX;
+            const y = e.clientY;
+            
+            // Use requestAnimationFrame for smoother performance
+            requestAnimationFrame(() => {
+                blob.style.left = `${x}px`;
+                blob.style.top = `${y}px`;
+            });
+        });
+
+        document.addEventListener("mouseleave", () => {
+            blob.style.opacity = "0";
+            active = false;
+        });
+    </script>
+</body>
+</html>
